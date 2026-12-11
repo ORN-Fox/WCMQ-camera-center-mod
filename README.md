@@ -2,6 +2,11 @@
 
 Winx Camera Center is a BepInEx plugin for the IL2CPP PC version of *Winx Club: Moonlight Quest*. It adjusts the gameplay camera horizontally to place the player nearer the selected screen position.
 
+### Preview
+
+![Before camera per default](./camera-per-default.png)
+![After camera centered](./camera-centered.png)
+
 ## Part 1: Install and use the mod
 
 ### Requirements
