@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CameraCenter</AssemblyName>
+    <RootNamespace>CameraCenter</RootNamespace>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\Winx Club Moonlight Quest</GameDir>
+    <BepInExPackDir Condition="'$(BepInExPackDir)' == ''">$(GameDir)\BepInEx</BepInExPackDir>
+    <BepInExCoreDir>$(BepInExPackDir)\core</BepInExCoreDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(GameDir)\BepInEx\interop</InteropDir>
+    <OutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)\</OutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExCoreDir)\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExCoreDir)\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExCoreDir)\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(InteropDir)\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule" Condition="Exists('$(InteropDir)\UnityEngine.CoreModule.dll')">
+      <HintPath>$(InteropDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckModReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(BepInExCoreDir)\BepInEx.Core.dll') Or !Exists('$(BepInExCoreDir)\BepInEx.Unity.IL2CPP.dll') Or !Exists('$(BepInExCoreDir)\Il2CppInterop.Runtime.dll')"
+           Text="BepInEx IL2CPP assemblies were not found under $(BepInExCoreDir). Set GameDir to a BepInEx-patched game copy, or set BepInExPackDir." />
+    <Error Condition="!Exists('$(InteropDir)\Il2Cppmscorlib.dll')"
+           Text="IL2CPP interop is missing under $(InteropDir). Launch the BepInEx-patched game once, close it, then build again." />
+    <Error Condition="!Exists('$(InteropDir)\UnityEngine.CoreModule.dll')"
+           Text="Unity interop is missing under $(InteropDir). Launch the BepInEx-patched game once, close it, then build again." />
+  </Target>
+</Project>
