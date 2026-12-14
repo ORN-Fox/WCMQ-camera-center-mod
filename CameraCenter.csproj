@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>CameraCenter</AssemblyName>
     <RootNamespace>CameraCenter</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <FileVersion>1.0.0.0</FileVersion>
     <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\Winx Club Moonlight Quest</GameDir>
     <BepInExPackDir Condition="'$(BepInExPackDir)' == ''">$(GameDir)\BepInEx</BepInExPackDir>
