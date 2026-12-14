@@ -22,7 +22,6 @@ public sealed class CameraCenterPlugin : BasePlugin
     internal static ConfigEntry<float> TargetScreenX { get; private set; }
     internal static ConfigEntry<float> TargetHeightOffset { get; private set; }
     internal static ConfigEntry<float> MaxShiftPerRender { get; private set; }
-    internal static ConfigEntry<float> Smoothing { get; private set; }
 
     private CameraCenterBehaviour _behaviour;
     private Il2CppSystem.Action<ScriptableRenderContext, Camera> _renderCallback;
@@ -60,11 +59,6 @@ public sealed class CameraCenterPlugin : BasePlugin
             "MaxShiftPerRender",
             2.0f,
             "Maximum camera translation in world units per render.");
-        Smoothing = Config.Bind(
-            "Centering",
-            "Smoothing",
-            0.0f,
-            "Correction response speed. Set to 0 for immediate correction.");
 
         _behaviour = AddComponent<CameraCenterBehaviour>();
         _renderCallback =
@@ -93,6 +87,7 @@ public sealed class CameraCenterBehaviour : MonoBehaviour
     private const float RefreshIntervalSeconds = 1.0f;
     private const float ScanIntervalSeconds = 2.0f;
     private const float PixelDeadZone = 0.5f;
+    private const float SmoothingResponse = 1.0f;
 
     private Camera _camera;
     private Transform _target;
@@ -102,7 +97,6 @@ public sealed class CameraCenterBehaviour : MonoBehaviour
     private float _targetScreenX;
     private float _targetHeightOffset;
     private float _maxShiftPerRender;
-    private float _smoothing;
     private string _cameraObjectName;
     private string _targetTransformName;
     private string _resolvedTargetName;
@@ -175,11 +169,8 @@ public sealed class CameraCenterBehaviour : MonoBehaviour
               camera.aspect / camera.pixelWidth;
         var requestedShift = pixelError * worldUnitsPerPixel;
         var shift = Mathf.Clamp(requestedShift, -_maxShiftPerRender, _maxShiftPerRender);
-        var response = _smoothing <= 0.0f
-            ? 1.0f
-            : 1.0f - Mathf.Exp(-_smoothing * Time.unscaledDeltaTime);
 
-        camera.transform.position += camera.transform.right * (shift * response);
+        camera.transform.position += camera.transform.right * (shift * SmoothingResponse);
     }
 
     private void RefreshSettings()
@@ -188,7 +179,6 @@ public sealed class CameraCenterBehaviour : MonoBehaviour
         _targetScreenX = Mathf.Clamp01(CameraCenterPlugin.TargetScreenX.Value);
         _targetHeightOffset = CameraCenterPlugin.TargetHeightOffset.Value;
         _maxShiftPerRender = Mathf.Max(0.0f, CameraCenterPlugin.MaxShiftPerRender.Value);
-        _smoothing = Mathf.Max(0.0f, CameraCenterPlugin.Smoothing.Value);
         _cameraObjectName = CameraCenterPlugin.CameraObjectName.Value.Trim();
         _targetTransformName = CameraCenterPlugin.TargetTransformName.Value.Trim();
 
