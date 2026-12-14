@@ -43,7 +43,6 @@ Edit its `[Centering]` section while the game is closed:
 | `TargetScreenX` | `0.5` | Horizontal position in the camera viewport: `0` is left, `0.5` is center, and `1` is right. |
 | `TargetHeightOffset` | `1` | World-space height above the player transform used for centering. |
 | `MaxShiftPerRender` | `2` | Maximum camera movement in world units per render. |
-| `Smoothing` | `0` | Correction response speed. `0` applies the correction immediately. |
 
 If the character is slightly off-center, adjust `TargetScreenX`. The mod logs a warning if it cannot find the configured gameplay camera or player target.
 
